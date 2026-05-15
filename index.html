@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>发疯的猫测试 🐱</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans SC',sans-serif;background:#FBF7F2;min-height:100vh}
+#root{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px 16px}
+.card{background:white;border-radius:28px;box-shadow:0 4px 32px rgba(0,0,0,0.08);width:100%;max-width:520px;overflow:hidden}
+.start-header{background:#1A1A2E;padding:40px 32px 28px;text-align:center}
+.start-badge{display:inline-block;background:#FF8C42;color:white;font-size:11px;font-weight:700;letter-spacing:.12em;padding:5px 14px;border-radius:20px;margin-bottom:20px}
+.start-title{font-family:'Noto Serif SC',serif;font-size:36px;font-weight:900;color:white;line-height:1.15;margin-bottom:10px}
+.start-sub{color:rgba(255,255,255,.6);font-size:14px;line-height:1.6}
+.cat-row{display:flex;justify-content:center;gap:4px;margin-top:20px}
+.start-body{padding:28px 32px 32px}
+.start-desc{color:#5A5A6A;font-size:14px;line-height:1.8;margin-bottom:24px;text-align:center}
+.btn-primary{display:block;width:100%;padding:16px;background:#1A1A2E;color:white;border:none;border-radius:16px;font-family:'Noto Sans SC',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:opacity .15s,transform .15s}
+.btn-primary:hover{opacity:.85;transform:translateY(-1px)}
+.btn-primary:active{transform:scale(.98)}
+.btn-secondary{display:block;width:100%;padding:15px;background:transparent;color:#1A1A2E;border:1.5px solid #1A1A2E;border-radius:16px;font-family:'Noto Sans SC',sans-serif;font-size:15px;font-weight:500;cursor:pointer;transition:background .15s;margin-top:10px}
+.btn-secondary:hover{background:#F5F5F8}
+.quiz-top{padding:24px 28px 0}
+.quiz-progress-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.quiz-progress-label{font-size:12px;color:#9A9AAA;font-weight:500}
+.progress-bar{height:4px;background:#EEE;border-radius:4px;overflow:hidden}
+.progress-fill{height:4px;background:#1A1A2E;border-radius:4px;transition:width .35s cubic-bezier(.4,0,.2,1)}
+.quiz-q{padding:20px 28px 0;font-family:'Noto Serif SC',serif;font-size:19px;font-weight:700;color:#1A1A2E;line-height:1.55}
+.quiz-options{padding:16px 28px 28px;display:flex;flex-direction:column;gap:10px}
+.option-btn{padding:14px 18px;background:#F7F5F2;border:1.5px solid transparent;border-radius:16px;font-family:'Noto Sans SC',sans-serif;font-size:14px;font-weight:500;color:#2A2A3A;text-align:left;cursor:pointer;transition:all .18s;line-height:1.6;width:100%}
+.option-btn:hover{background:#EEE8FF;border-color:#C4B8F0}
+.option-btn.selected{background:#1A1A2E;color:white;border-color:#1A1A2E}
+.option-letter{font-weight:700;margin-right:8px;opacity:.5}
+.option-btn.selected .option-letter{opacity:.7}
+.result-hero{padding:36px 32px 28px;text-align:center}
+.result-cat-wrap{display:flex;justify-content:center;margin-bottom:16px}
+.result-label{font-size:11px;font-weight:700;letter-spacing:.18em;color:rgba(255,255,255,.45);margin-bottom:8px}
+.result-name{font-family:'Noto Serif SC',serif;font-size:38px;font-weight:900;color:white;margin-bottom:8px}
+.result-subtitle{display:inline-block;background:rgba(255,255,255,.12);color:rgba(255,255,255,.85);font-size:13px;padding:5px 16px;border-radius:20px}
+.result-body{padding:24px 28px 28px}
+.result-desc{font-size:14px;line-height:1.85;color:#4A4A5A;margin-bottom:20px;padding:16px 18px;background:#F7F5F2;border-radius:16px}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.result-box{padding:14px 16px;border-radius:16px}
+.result-box-title{font-size:12px;font-weight:700;color:#1A1A2E;margin-bottom:8px}
+.result-box-green{background:#F0F7EC}
+.result-box-pink{background:#FEF0F3}
+.result-box ul{list-style:none}
+.result-box ul li{font-size:12px;color:#5A5A6A;padding:2px 0}
+.result-box ul li::before{content:"· ";color:#9A9AAA}
+.match-box{background:#F7F5F2;border-radius:16px;padding:14px 16px;margin:10px 0 14px}
+.match-box-title{font-size:12px;font-weight:700;color:#1A1A2E;margin-bottom:6px}
+.match-box p{font-size:12px;color:#5A5A6A;line-height:1.6}
+.tags-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tag-chip{padding:5px 12px;background:#EEE8FF;border-radius:20px;font-size:12px;font-weight:600;color:#5A4AA8}
+.secondary-hint{font-size:12px;color:#9A9AAA;margin-bottom:20px}
+.result-actions{display:flex;gap:10px}
+.result-actions .btn-primary{flex:1;padding:14px;font-size:14px}
+.result-actions .btn-secondary{flex:1;padding:13px;font-size:14px;margin-top:0}
+.warning{font-size:11px;color:#BBBBBB;text-align:center;margin-top:14px}
+@media(max-width:480px){
+  .start-title{font-size:28px}
+  .result-name{font-size:30px}
+  .quiz-q{font-size:16px}
+  .result-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script>
+const {useState,useMemo}=React;
+
+const tags=["发疯","淡人","阴暗","主角感","共情","社死","生存欲","戏精","懒","观察狂"];
+
+const quizData=[
+  {id:1,question:"如果邻居凌晨三点偷偷摸摸拖着黑色垃圾袋下楼，你会：",options:[
+    {text:"立刻开始看刑法案例",scores:{观察狂:2,生存欲:1,阴暗:1}},
+    {text:"偷偷趴猫眼看",scores:{观察狂:2,发疯:1}},
+    {text:"假装没看到但今晚不睡了",scores:{生存欲:2,阴暗:1,淡人:1}},
+    {text:"觉得终于有点刺激的事情发生了",scores:{发疯:2,主角感:1,戏精:1}},
+  ]},
+  {id:2,question:"给你100万，但以后每次喝奶茶都会吸不上珍珠：",options:[
+    {text:"接受，人要学会忍耐",scores:{淡人:2,生存欲:1}},
+    {text:"不接受，这比贫穷更痛苦",scores:{戏精:2,发疯:1}},
+    {text:"开始研究吸管角度",scores:{观察狂:2,生存欲:1}},
+    {text:"无所谓，本来也不喜欢珍珠",scores:{淡人:2,懒:1}},
+  ]},
+  {id:3,question:"如果你家猫突然开始说话，你第一句会问：",options:[
+    {text:"你知道的秘密太多了",scores:{阴暗:2,观察狂:1}},
+    {text:"你能去上班吗",scores:{发疯:1,生存欲:1,主角感:1}},
+    {text:"所以你平时到底在想什么",scores:{共情:2,观察狂:1}},
+    {text:"你的粑粑能自己埋吗",scores:{懒:2,淡人:1,发疯:1}},
+  ]},
+  {id:4,question:"你回到家发现：冰箱里所有东西都被人咬了一口。你会：",options:[
+    {text:"立刻报警",scores:{生存欲:2,观察狂:1}},
+    {text:"怀疑室友精神状态",scores:{阴暗:1,观察狂:2}},
+    {text:"先确认还有什么能吃",scores:{淡人:2,懒:1}},
+    {text:"当场开始激情辱骂",scores:{发疯:2,戏精:1}},
+  ]},
+  {id:5,question:"如果你能获得一种超能力：",options:[
+    {text:"知道别人是不是讨厌我",scores:{社死:2,共情:1}},
+    {text:"吃东西永远不胖",scores:{主角感:1,戏精:1,发疯:1}},
+    {text:"已读别人内心OS",scores:{观察狂:2,阴暗:1}},
+    {text:"随时消失不用解释",scores:{淡人:1,懒:1,阴暗:1}},
+  ]},
+  {id:6,question:"你的人生核心矛盾：",options:[
+    {text:"想发财但不想上班",scores:{生存欲:1,懒:1,主角感:1}},
+    {text:"想被爱但又嫌别人烦",scores:{共情:2,社死:1}},
+    {text:"想稳定但喜欢发疯",scores:{发疯:2,戏精:1}},
+    {text:"压根不想使用大脑",scores:{懒:2,淡人:2}},
+  ]},
+  {id:7,question:"如果有一天所有人都变成动物，你觉得你最像：",options:[
+    {text:"发疯比格",scores:{发疯:2,戏精:1}},
+    {text:"淡定水豚",scores:{淡人:2,懒:1}},
+    {text:"阴暗老鼠",scores:{阴暗:2,观察狂:1}},
+    {text:"挣扎的大鹅",scores:{社死:1,生存欲:1,发疯:1}},
+  ]},
+  {id:8,question:"你最不能接受：",options:[
+    {text:"手机掉脸上",scores:{懒:1,淡人:1}},
+    {text:"发疯发错群",scores:{社死:2,戏精:1}},
+    {text:"刚洗完脸就被叫出门",scores:{淡人:1,懒:2}},
+    {text:"地铁旁边的人很臭",scores:{生存欲:1,发疯:1,戏精:1}},
+  ]},
+  {id:9,question:"如果你发现：一进商场，所有人都会同时看向你。你会：",options:[
+    {text:"今天忘洗脸了吗",scores:{社死:2,观察狂:1}},
+    {text:"果然我是真正的主角",scores:{主角感:2,戏精:1}},
+    {text:"表面淡定但立马想找人算一卦",scores:{阴暗:1,观察狂:1,生存欲:1}},
+    {text:"明天再来试一次",scores:{发疯:1,主角感:1,观察狂:1}},
+  ]},
+  {id:10,question:"如果你朋友突然说：'其实我一直有件事没告诉你。' 你第一反应：",options:[
+    {text:"完了。",scores:{社死:1,阴暗:1,共情:1}},
+    {text:"是不是要借钱。",scores:{生存欲:2,淡人:1}},
+    {text:"是不是我又丢人了。",scores:{社死:2,发疯:1}},
+    {text:"发疯算了",scores:{发疯:2,戏精:1}},
+  ]},
+];
+
+const catResults=[
+  {name:"橘猫",color:"#FF8C42",subtitle:"快乐发疯型乐子人",weights:{发疯:3,主角感:2,戏精:2,生存欲:1},description:"你的人生主线是：先发疯，再自愈。你有一种很神奇的生命力，前一秒觉得世界完蛋，后一秒已经开始找吃的。",strengths:["情绪恢复快","很有感染力","不怕尴尬","适合当气氛组核心"],weakness:"容易一上头就把人生开成连续剧。",match:"适合蓝猫/英短：一个负责发疯，一个负责把你按住。"},
+  {name:"狸花猫",color:"#8B7355",subtitle:"野生警觉型狠人",weights:{生存欲:3,观察狂:3,阴暗:2,发疯:1},description:"你不是多疑，你只是比较早看清世界。你表面随便，实际上脑子里已经完成了三轮风险评估。",strengths:["反应快","看人准","抗压强","有野生生存智慧"],weakness:"有时候别人只是发呆，你已经开始分析对方是不是要害你。",match:"适合布偶/缅因：一个软化你，一个陪你打仗。"},
+  {name:"三花猫",color:"#E85D75",subtitle:"情绪随机刷新型小疯子",weights:{戏精:3,社死:2,发疯:2,主角感:1},description:"你的精神状态像天气预报：大部分时候不准，但每天都有看点。你可爱是真的，危险也是真的。",strengths:["很有梗","情绪丰富","存在感强","让生活不无聊"],weakness:"你不是想作，你只是每一秒都在更新版本。",match:"适合蓝猫/缅因：一个稳定你，一个保护你。"},
+  {name:"缅因猫",color:"#A0724A",subtitle:"大哥大姐型可靠疯子",weights:{生存欲:2,主角感:2,共情:2,观察狂:1},description:"你看起来像能解决所有问题的人，实际上也确实能解决不少。你有一种'别怕，我来'的气场。",strengths:["靠谱","有保护欲","行动力强","关键时刻很顶"],weakness:"太容易把别人的烂摊子也扛到自己肩上。",match:"适合布偶/橘猫：一个需要你，一个让你笑。"},
+  {name:"布偶猫",color:"#7B8FBF",subtitle:"温柔内耗型小哭包",weights:{共情:3,社死:2,阴暗:1,懒:1},description:"你不是脆弱，你只是接收世界信号太强。别人一句话，你能脑补出三集番外。",strengths:["共情力强","很会照顾人","温柔细腻","朋友会信任你"],weakness:"你总在替别人理解别人，但忘了理解自己。",match:"适合缅因/英短：一个保护你，一个帮你少想点。"},
+  {name:"黑猫",color:"#2C2C3A",subtitle:"高智感阴暗观察者",weights:{阴暗:3,观察狂:3,懒:1,淡人:1},description:"你给人的感觉像知道很多秘密，但懒得说。你不是不好相处，你只是对低质量社交过敏。",strengths:["洞察力强","有边界感","冷静","神秘感拉满"],weakness:"你以为自己藏得很好，其实别人已经感受到你在审判全场。",match:"适合狸花/蓝猫：一个懂你的警觉，一个懂你的沉默。"},
+  {name:"蓝猫",color:"#6B8CAE",subtitle:"低耗能稳定生存者",weights:{淡人:3,懒:3,生存欲:1,社死:1},description:"你的人生策略是：能不动就不动，能不想就不想。世界很吵，你只想安静活着。",strengths:["稳定","钝感力强","不容易被带节奏","很适合长期相处"],weakness:"有时候不是你想开了，是你懒得处理了。",match:"适合橘猫/三花：他们负责制造剧情，你负责维持生命体征。"},
+  {name:"暹罗猫",color:"#C17D4A",subtitle:"表达欲爆炸型控场王",weights:{戏精:3,主角感:3,观察狂:1,发疯:1},description:"你的人生不能没有舞台。哪怕世界末日，你也想先发表一下观点。",strengths:["表达力强","很会带节奏","反应快","社交存在感高"],weakness:"有时候场子不是冷了，是大家在等你闭嘴。",match:"适合英短/黑猫：一个稳住你，一个暗中欣赏你。"},
+  {name:"英短",color:"#7A8B9A",subtitle:"边界感很强的佛系人类",weights:{淡人:3,懒:2,社死:2,生存欲:1},description:"你看起来很好相处，实际上边界线画得比小区停车位还清楚。你不爱折腾，只想舒服。",strengths:["稳定务实","有边界感","不轻易上头","适合做清醒朋友"],weakness:"别人以为你情绪稳定，其实你只是懒得解释。",match:"适合布偶/暹罗：一个被你安抚，一个被你降噪。"},
+];
+
+function CatSVG({name,color,size}){
+  size=size||160;
+  const c=color;
+  const svgs={
+    橘猫:React.createElement('svg',{width:size,height:size,viewBox:"0 0 160 160"},
+      React.createElement('ellipse',{cx:80,cy:105,rx:42,ry:38,fill:c,opacity:.9}),
+      React.createElement('circle',{cx:80,cy:62,r:32,fill:c,opacity:.9}),
+      React.createElement('polygon',{points:"55,38 46,16 68,32",fill:c}),
+      React.createElement('polygon',{points:"105,38 114,16 92,32",fill:c}),
+      React.createElement('polygon',{points:"57,37 50,22 66,33",fill:"#FFB380"}),
+      React.createElement('polygon',{points:"103,37 110,22 94,33",fill:"#FFB380"}),
+      React.createElement('line',{x1:65,y1:55,x2:60,y2:45,stroke:"#D4622A",strokeWidth:2.5,strokeLinecap:"round",opacity:.6}),
+      React.createElement('line',{x1:72,y1:52,x2:70,y2:41,stroke:"#D4622A",strokeWidth:2.5,strokeLinecap:"round",opacity:.6}),
+      React.createElement('line',{x1:95,y1:55,x2:100,y2:45,stroke:"#D4622A",strokeWidth:2.5,strokeLinecap:"round",opacity:.6}),
+      React.createElement('line',{x1:88,y1:52,x2:90,y2:41,stroke:"#D4622A",strokeWidth:2.5,strokeLinecap:"round",opacity:.6}),
+      React.createElement('ellipse',{cx:80,cy:66,rx:20,ry:17,fill:"#FFDEC9"}),
+      React.createElement('circle',{cx:70,cy:60,r:7,fill:"white"}),
+      React.createElement('circle',{cx:90,cy:60,r:7,fill:"white"}),
+      React.createElement('circle',{cx:71,cy:60,r:4.5,fill:"#3D2B1F"}),
+      React.createElement('circle',{cx:91,cy:60,r:4.5,fill:"#3D2B1F"}),
+      React.createElement('circle',{cx:72,cy:58,r:1.5,fill:"white"}),
+      React.createElement('circle',{cx:92,cy:58,r:1.5,fill:"white"}),
+      React.createElement('ellipse',{cx:80,cy:69,rx:3,ry:2,fill:"#FF8FAB"}),
+      React.createElement('path',{d:"M74,72 Q80,78 86,72",fill:"none",stroke:"#3D2B1F",strokeWidth:1.5,strokeLinecap:"round"}),
+      React.createElement('line',{x1:83,y1:69,x2:105,y2:65,stroke:"#3D2B1F",strokeWidth:1,opacity:.5}),
+      React.createElement('line',{x1:77,y1:69,x2:55,y2:65,stroke:"#3D2B1F",strokeWidth:1,opacity:.5}),
+      React.createElement('path',{d:"M122,110 Q145,90 138,70",fill:"none",stroke:c,strokeWidth:14,strokeLinecap:"round"}),
+      React.createElement('ellipse',{cx:60,cy:140,rx:16,ry:10,fill:c}),
+      React.createElement('ellipse',{cx:100,cy:140,rx:16,ry:10,fill:c}),
+      React.createElement('text',{x:108,y:48,fontSize:18,textAnchor:"middle"},"💥"),
+      React.createElement('text',{x:32,y:50,fontSize:14,textAnchor:"middle"},"✨")
+    ),
+    狸花猫:React.createElement('svg',{width:size,height:size,viewBox:"0 0 160 160"},
+      React.createElement('ellipse',{cx:80,cy:108,rx:40,ry:36,fill:c,opacity:.85}),
+      React.createElement('ellipse',{cx:80,cy:108,rx:28,ry:24,fill:"#6B5540",opacity:.3}),
+      React.createElement('circle',{cx:80,cy:63,r:31,fill:c,opacity:.85}),
+      React.createElement('polygon',{points:"56,40 47,17 69,33",fill:c}),
+      React.createElement('polygon',{points:"104,40 113,17 91,33",fill:c}),
+      React.createElement('polygon',{points:"58,38 52,22 67,34",fill:"#C4A882"}),
+      React.createElement('polygon',{points:"102,38 108,22 93,34",fill:"#C4A882"}),
+      React.createElement('path',{d:"M66,44 L70,38 L75,44 L80,38 L85,44 L90,38 L94,44",fill:"none",stroke:"#4A3728",strokeWidth:2,strokeLinecap:"round",opacity:.7}),
+      React.createElement('ellipse',{cx:80,cy:68,rx:19,ry:16,fill:"#D4B896"}),
+      React.createElement('circle',{cx:70,cy:62,r:7,fill:"white"}),
+      React.createElement('circle',{cx:90,cy:62,r:7,fill:"white"}),
+      React.createElement('ellipse',{cx:70,cy:63,rx:4,ry:5,fill:"#2C1810"}),
+      React.createElement('ellipse',{cx:90,cy:63,rx:4,ry:5,fill:"#2C1810"}),
+      React.createElement('circle',{cx:71,cy:61,r:1.5,fill:"white"}),
+      React.createElement('circle',{cx:91,cy:61,r:1.5,fill:"white"}),
+      React.createElement('line',{x1:63,y1:55,x2:77,y2:58,stroke:"#4A3728",strokeWidth:2.5,strokeLinecap:"round"}),
+      React.createElement('line',{x1:97,y1:55,x2:83,y2:58,stroke:"#4A3728",strokeWidth:2.5,strokeLinecap:"round"}),
+      React.createElement('ellipse',{cx:80,cy:71,rx:3,ry:2,fill:"#D4829A"}),
+      React.createElement('path',{d:"M75,74 Q80,78 85,74",fill:"none",stroke:"#4A3728",strokeWidth:1.5,strokeLinecap:"round"}),
+      React.createElement('line',{x1:83,y1:71,x2:108,y2:67,stroke:"#4A3728",strokeWidth:1,opacity:.5}),
+      React.createElement('line',{x1:77,y1:71,x2:52,y2:67,stroke:"#4A3728",strokeWidth:1,opacity:.5}),
+      React.createElement('path',{d:"M118,112 Q142,95 135,72",fill:"none",stroke:c,strokeWidth:13,strokeLinecap:"round"}),
+      React.createElement('ellipse',{cx:60,cy:141,rx:15,ry:9,fill:c}),
+      React.createElement('ellipse',{cx:100,cy:141,rx:15,ry:9,fill:c}),
+      React.createElement('text',{x:124,y:44,fontSize:16},"👁️")
+    ),
+    三花猫:React.createElement('svg',{width:size,height:size,viewBox:"0 0 160 160"},
+      React.createElement('ellipse',{cx:80,cy:107,rx:41,ry:37,fill:"white",stroke:"#DDD",strokeWidth:.5}),
+      React.createElement('ellipse',{cx:60,cy:110,rx:22,ry:24,fill:"#E85D75",opacity:.7}),
+      React.createElement('ellipse',{cx:98,cy:112,rx:20,ry:20,fill:"#3D2B1F",opacity:.7}),
+      React.createElement('circle',{cx:80,cy:62,r:31,fill:"white",stroke:"#DDD",strokeWidth:.5}),
+      React.createElement('ellipse',{cx:65,cy:55,rx:18,ry:22,fill:"#E85D75",opacity:.7}),
+      React.createElement('ellipse',{cx:94,cy:58,rx:14,ry:16,fill:"#3D2B1F",opacity:.65}),
+      React.createElement('polygon',{points:"56,39 47,16 68,32",fill:"#E85D75"}),
+      React.createElement('polygon',{points:"104,39 113,16 92,32",fill:"#3D2B1F"}),
+      React.createElement('polygon',{points:"58,37 52,21 67,33",fill:"#FFB3C1"}),
+      React.createElement('polygon',{points:"102,37 108,21 93,33",fill:"#888"}),
+      React.createElement('ellipse',{cx:80,cy:68,rx:19,ry:16,fill:"#FFEBE8"}),
+      React.createElement('circle',{cx:70,cy:62,r:7.5,fill:"white"}),
+      React.createElement('circle',{cx:90,cy:62,r:7.5,fill:"white"}),
+      React.createElement('circle',{cx:70,cy:62,r:5,fill:"#3D2B1F"}),
+      React.createElement('ellipse',{cx:90,cy:64,rx:6,ry:2.5,fill:"#3D2B1F"}),
+      React.createElement('circle',{cx:71,cy:60,r:1.5,fill:"white"}),
+      React.createElement('ellipse',{cx:80,cy:71,rx:3,ry:2,fill:"#FF6B8A"}),
+      React.createElement('path',{d:"M72,74 Q78,82 86,74",fill:"none",stroke:"#3D2B1F",strokeWidth:2,strokeLinecap:"round"}),
+      React.createElement('line',{x1:83,y1:71,x2:107,y2:66,stroke:"#3D2B1F",strokeWidth:1,opacity:.4}),
+      React.createElement('line',{x1:77,y1:71,x2:53,y2:66,stroke:"#3D2B1F",strokeWidth:1,opacity:.4}),
+      React.createElement('path',{d:"M119,112 Q143,94 136,70",fill:"none",stroke:"#E85D75",strokeWidth:13,strokeLinecap:"round"}),
+      React.createElement('ellipse',{cx:60,cy:141,rx:15,ry:9,fill:"white",stroke:"#DDD",strokeWidth:.5}),
+      React.createElement('ellipse',{cx:100,cy:141,rx:15,ry:9,fill:"#E85D75",opacity:.8}),
+      React.createElement('text',{x:22,y:48,fontSize:16},"😤"),
+      React.createElement('text',{x:112,y:40,fontSize:16},"💅")
+    ),
+    缅因猫:React.createElement('svg',{width:size,height:size,viewBox:"0 0 160 160"},
+      React.createElement('ellipse',{cx:80,cy:108,rx:48,ry:40,fill:c,opacity:.85}),
+      React.createElement('ellipse',{cx:80,cy:100,rx:28,ry:24,fill:"#C4956A",opacity:.5}),
+      React.createElement('circle',{cx:80,cy:60,r:34,fill:c,opacity:.85}),
+      React.createElement('polygon',{points:"53,37 42,10 70,30",fill:c}),
+      React.createElement('polygon',{points:"107,37 118,10 90,30",fill:c}),
+      React.createElement('polygon',{points:"56,36 48,16 68,31",fill:"#D4A878"}),
+      React.createElement('polygon',{points:"104,36 112,16 92,31",fill:"#D4A878"}),
+      React.createElement('ellipse',{cx:80,cy:68,rx:36,ry:30,fill:"#C4956A",opacity:.4}),
+      React.createElement('ellipse',{cx:80,cy:67,rx:20,ry:17,fill:"#E8C89A"}),
+      React.createElement('circle',{cx:70,cy:61,r:7,fill:"white"}),
+      React.createElement('circle',{cx:90,cy:61,r:7,fill:"white"}),
+      React.createElement('circle',{cx:70,cy:62,r:5,fill:"#4A7C59"}),
+      React.createElement('circle',{cx:90,cy:62,r:5,fill:"#4A7C59"}),
+      React.createElement('circle',{cx:71,cy:60,r:1.5,fill:"white"}),
+      React.createElement('circle',{cx:91,cy:60,r:1.5,fill:"white"}),
+      React.createElement('ellipse',{cx:80,cy:70,rx:3,ry:2,fill:"#FFB3C1"}),
+      React.createElement('path',{d:"M76,73 Q80,76 84,73",fill:"none",stroke:"#3D2B1F",strokeWidth:1.5,strokeLinecap:"round"}),
+      React.createElement('line',{x1:83,y1:70,x2:110,y2:66,stroke:"#3D2B1F",strokeWidth:1,opacity:.4}),
+      React.createElement('line',{x1:77,y1:70,x2:50,y2:66,stroke:"#3D2B1F",strokeWidth:1,opacity:.4}),
+      React.createElement('path',{d:"M126,115 Q155,88 145,62",fill:"none",stroke:c,strokeWidth:18,strokeLinecap:"round"}),
+      React.createElement('ellipse',{cx:62,cy:143,rx:18,ry:10,fill:c}),
+      React.createElement('ellipse',{cx:98,cy:143,rx:18,ry:10,fill:c}),
+      React.createElement('text',{x:108,y:42,fontSize:18},"💪")
+    ),
+    布偶猫:React.createElement('svg',{width:size,height:size,viewBox:"0 0 160 160"},
+      React.createElement('ellipse',{cx:80,cy:108,rx:42,ry:38,fill:"white",stroke:"#E8E0F0",strokeWidth:1}),
+      React.createElement('ellipse',{cx:80,cy:104,rx:26,ry:22,fill:"#B8A8D4",opacity:.3}),
+      React.createElement('circle',{cx:80,cy:62,r:33,fill:"white",stroke:"#E8E0F0",strokeWidth:1}),
+      React.createElement('polygon',{points:"55,38 45,14 69,31",fill:"#D4C8E8"}),
+      React.createElement('polygon',{points:"105,38 115,14 91,31",fill:"#D4C8E8"}),
+      React.createElement('polygon',{points:"57,37 50,20 67,32",fill:"#EEE6F8"}),
+      React.createElement('polygon',{points:"103,37 110,20 93,32",fill:"#EEE6F8"}),
+      React.createElement('ellipse',{cx:80,cy:66,rx:24,ry:20,fill:"#E8E0F4"}),
+      React.createElement('circle',{cx:70,cy:61,r:8,fill:"white"}),
+      React.createElement('circle',{cx:90,cy:61,r:8,fill:"white"}),
+      React.createElement('circle',{cx:70,cy:62,r:5.5,fill:"#6B8FD4"}),
+      React.createElement('circle',{cx:90,cy:62,r:5.5,fill:"#6B8FD4"}),
+      React.createElement('circle',{cx:71,cy:59,r:2,fill:"white"}),
+      React.createElement('circle',{cx:91,cy:59,r:2,fill:"white"}),
+      React.createElement('ellipse',{cx:68,cy:70,rx:1.5,ry:2.5,fill:"#B8D4F4",opacity:.7}),
+      React.createElement('ellipse',{cx:92,cy:70,rx:1.5,ry:2.5,fill:"#B8D4F4",opacity:.7}),
+      React.createElement('ellipse',{cx:80,cy:72,rx:2.5,ry:1.8,fill:"#FFB3C1"}),
+      React.createElement('path',{d:"M75,75 Q80,80 85,75",fill:"none",stroke:"#B8A0C8",strokeWidth:1.5,strokeLinecap:"round"}),
+      React.createElement('line',{x1:83,y1:72,x2:105,y2:68,stroke:"#B8A0C8",strokeWidth:1,opacity:.4}),
+      React.createElement('line',{x1:77,y1:72,x2:55,y2:68,stroke:"#B8A0C8",strokeWidth:1,opacity:.4}),
+      React.createElement('path',{d:"M120,114 Q144,96 137,72",fill:"none",stroke:"#D4C8E8",strokeWidth:15,strokeLinecap:"round"}),
+      React.createElement('ellipse',{cx:60,cy:142,rx:17,ry:10,fill:"white",stroke:"#E8E0F0",strokeWidth:.5}),
+      React.createElement('ellipse',{cx:100,cy:142,rx:17,ry:10,fill:"white",stroke:"#E8E0F0",strokeWidth:.5}),
+      React.createElement('text',{x:18,y:50,fontSize:16},"🥺"),
+      React.createElement('text',{x:112,y:44,fontSize:14},"💭")
+    ),
+    黑猫:React.createElement('svg',{width:size,height:size,viewBox:"0 0 160 160"},
+      React.createElement('ellipse',{cx:80,cy:108,rx:41,ry:37,fill:"#1A1A2E"}),
+      React.createElement('circle',{cx:80,cy:62,r:32,fill:"#1A1A2E"}),
+      React.createElement('polygon',{points:"55,38 46,14 69,32",fill:"#1A1A2E"}),
+      React.createElement('polygon',{points:"105,38 114,14 91,32",fill:"#252540"}),
+      React.createElement('polygon',{points:"58,37 52,20 68,33",fill:"#2A2A45"}),
+      React.createElement('polygon',{points:"102,37 108,20 92,33",fill:"#2A2A45"}),
+      React.createElement('circle',{cx:70,cy:62,r:8,fill:"#FFD700",opacity:.9}),
+      React.createElement('circle',{cx:90,cy:62,r:8,fill:"#FFD700",opacity:.9}),
+      React.createElement('ellipse',{cx:70,cy:62,rx:3,ry:6,fill:"#1A1A2E"}),
+      React.createElement('ellipse',{cx:90,cy:62,rx:3,ry:6,fill:"#1A1A2E"}),
+      React.createElement('circle',{cx:71,cy:59,r:1.5,fill:"white",opacity:.8}),
+      React.createElement('circle',{cx:91,cy:59,r:1.5,fill:"white",opacity:.8}),
+      React.createElement('ellipse',{cx:80,cy:71,rx:2.5,ry:1.8,fill:"#444460"}),
+      React.createElement('path',{d:"M76,74 Q80,77 84,74",fill:"none",stroke:"#444460",strokeWidth:1.5,strokeLinecap:"round"}),
+      React.createElement('line',{x1:83,y1:71,x2:106,y2:67,stroke:"#444460",strokeWidth:1,opacity:.5}),
+      React.createElement('line',{x1:77,y1:71,x2:54,y2:67,stroke:"#444460",strokeWidth:1,opacity:.5}),
+      React.createElement('path',{d:"M119,112 Q146,92 138,65",fill:"none",stroke:"#1A1A2E",strokeWidth:13,strokeLinecap:"round"}),
+      React.createElement('ellipse',{cx:60,cy:141,rx:15,ry:9,fill:"#1A1A2E"}),
+      React.createElement('ellipse',{cx:100,cy:141,rx:15,ry:9,fill:"#1A1A2E"}),
+      React.createElement('circle',{cx:70,cy:62,r:9,fill:"none",stroke:"#FFD700",strokeWidth:1,opacity:.3}),
+      React.createElement('circle',{cx:90,cy:62,r:9,fill:"none",stroke:"#FFD700",strokeWidth:1,opacity:.3}),
+      React.createElement('text',{x:110,y:44,fontSize:16},"🔍"),
+      React.createElement('text',{x:20,y:52,fontSize:14},"😶")
+    ),
+    蓝猫:React.createElement('svg',{width:size,height:size,viewBox:"0 0 160 160"},
+      React.createElement('ellipse',{cx:80,cy:110,rx:43,ry:38,fill:c,opacity:.75}),
+      React.createElement('circle',{cx:80,cy:63,r:33,fill:c,opacity:.75}),
+      React.createElement('polygon',{points:"55,40 46,16 69,33",fill:c,opacity:.75}),
+      React.createElement('polygon',{points:"105,40 114,16 91,33",fill:c,opacity:.75}),
+      React.createElement('polygon',{points:"58,38 52,22 68,34",fill:"#A0C0D8",opacity:.7}),
+      React.createElement('polygon',{points:"102,38 108,22 92,34",fill:"#A0C0D8",opacity:.7}),
+      React.createElement('ellipse',{cx:80,cy:68,rx:20,ry:17,fill:"#B8D4E8"}),
+      React.createElement('circle',{cx:70,cy:63,r:7,fill:"white"}),
+      React.createElement('circle',{cx:90,cy:63,r:7,fill:"white"}),
+      React.createElement('circle',{cx:70,cy:64,r:4.5,fill:"#4A6080"}),
+      React.createElement('circle',{cx:90,cy:64,r:4.5,fill:"#4A6080"}),
+      React.createElement('path',{d:"M63,60 Q70,57 77,60",fill:c,opacity:.8}),
+      React.createElement('path',{d:"M83,60 Q90,57 97,60",fill:c,opacity:.8}),
+      React.createElement('ellipse',{cx:80,cy:71,rx:2.5,ry:1.8,fill:"#A0B8C8"}),
+      React.createElement('line',{x1:76,y1:75,x2:84,y2:75,stroke:"#5A7A98",strokeWidth:1.5,strokeLinecap:"round"}),
+      React.createElement('line',{x1:83,y1:71,x2:106,y2:68,stroke:"#5A7A98",strokeWidth:1,opacity:.4}),
+      React.createElement('line',{x1:77,y1:71,x2:54,y2:68,stroke:"#5A7A98",strokeWidth:1,opacity:.4}),
+      React.createElement('path',{d:"M121,114 Q146,97 138,72",fill:"none",stroke:c,strokeWidth:14,strokeLinecap:"round",opacity:.75}),
+      React.createElement('ellipse',{cx:60,cy:142,rx:16,ry:9,fill:c,opacity:.75}),
+      React.createElement('ellipse',{cx:100,cy:142,rx:16,ry:9,fill:c,opacity:.75}),
+      React.createElement('text',{x:108,y:38,fontSize:14,fill:"#6B8CAE",opacity:.7},"z"),
+      React.createElement('text',{x:118,y:30,fontSize:12,fill:"#6B8CAE",opacity:.5},"z"),
+      React.createElement('text',{x:126,y:23,fontSize:10,fill:"#6B8CAE",opacity:.3},"z")
+    ),
+    暹罗猫:React.createElement('svg',{width:size,height:size,viewBox:"0 0 160 160"},
+      React.createElement('ellipse',{cx:80,cy:107,rx:41,ry:37,fill:"#F5E6D0"}),
+      React.createElement('ellipse',{cx:80,cy:115,rx:28,ry:25,fill:c,opacity:.4}),
+      React.createElement('circle',{cx:80,cy:62,r:32,fill:"#F5E6D0"}),
+      React.createElement('polygon',{points:"55,39 46,15 69,32",fill:c}),
+      React.createElement('polygon',{points:"105,39 114,15 91,32",fill:c}),
+      React.createElement('polygon',{points:"58,37 52,20 68,33",fill:"#E8C8A0"}),
+      React.createElement('polygon',{points:"102,37 108,20 92,33",fill:"#E8C8A0"}),
+      React.createElement('ellipse',{cx:80,cy:68,rx:20,ry:17,fill:"#F0D8B8"}),
+      React.createElement('circle',{cx:70,cy:61,r:7.5,fill:"white"}),
+      React.createElement('circle',{cx:90,cy:61,r:7.5,fill:"white"}),
+      React.createElement('ellipse',{cx:70,cy:62,rx:4,ry:5.5,fill:"#3B78C8"}),
+      React.createElement('ellipse',{cx:90,cy:62,rx:4,ry:5.5,fill:"#3B78C8"}),
+      React.createElement('circle',{cx:71,cy:59,r:2,fill:"white"}),
+      React.createElement('circle',{cx:91,cy:59,r:2,fill:"white"}),
+      React.createElement('ellipse',{cx:80,cy:71,rx:2.5,ry:1.8,fill:"#D4829A"}),
+      React.createElement('path',{d:"M73,75 Q80,82 87,75",fill:c,opacity:.5}),
+      React.createElement('path',{d:"M73,75 Q80,82 87,75",fill:"none",stroke:"#3D2B1F",strokeWidth:1.5,strokeLinecap:"round"}),
+      React.createElement('line',{x1:83,y1:71,x2:108,y2:66,stroke:"#3D2B1F",strokeWidth:1,opacity:.4}),
+      React.createElement('line',{x1:77,y1:71,x2:52,y2:66,stroke:"#3D2B1F",strokeWidth:1,opacity:.4}),
+      React.createElement('path',{d:"M120,112 Q145,94 138,68",fill:"none",stroke:"#F5E6D0",strokeWidth:14,strokeLinecap:"round"}),
+      React.createElement('ellipse',{cx:60,cy:141,rx:16,ry:9,fill:"#F5E6D0"}),
+      React.createElement('ellipse',{cx:100,cy:141,rx:16,ry:9,fill:c,opacity:.5}),
+      React.createElement('text',{x:106,y:46,fontSize:20},"🎤")
+    ),
+    英短:React.createElement('svg',{width:size,height:size,viewBox:"0 0 160 160"},
+      React.createElement('ellipse',{cx:80,cy:112,rx:46,ry:36,fill:c,opacity:.8}),
+      React.createElement('circle',{cx:80,cy:60,r:36,fill:c,opacity:.8}),
+      React.createElement('ellipse',{cx:57,cy:34,rx:12,ry:10,fill:c,opacity:.8}),
+      React.createElement('ellipse',{cx:103,cy:34,rx:12,ry:10,fill:c,opacity:.8}),
+      React.createElement('ellipse',{cx:57,cy:35,rx:7,ry:6,fill:"#B0BEC8",opacity:.6}),
+      React.createElement('ellipse',{cx:103,cy:35,rx:7,ry:6,fill:"#B0BEC8",opacity:.6}),
+      React.createElement('ellipse',{cx:80,cy:68,rx:28,ry:22,fill:"#A8BCC8",opacity:.4}),
+      React.createElement('ellipse',{cx:80,cy:68,rx:20,ry:16,fill:"#C4D4E0"}),
+      React.createElement('circle',{cx:70,cy:61,r:7,fill:"white"}),
+      React.createElement('circle',{cx:90,cy:61,r:7,fill:"white"}),
+      React.createElement('circle',{cx:70,cy:62,r:4.5,fill:"#4A5A6A"}),
+      React.createElement('circle',{cx:90,cy:62,r:4.5,fill:"#4A5A6A"}),
+      React.createElement('circle',{cx:71,cy:60,r:1.5,fill:"white"}),
+      React.createElement('circle',{cx:91,cy:60,r:1.5,fill:"white"}),
+      React.createElement('line',{x1:63,y1:56,x2:76,y2:57,stroke:"#4A5A6A",strokeWidth:2,strokeLinecap:"round"}),
+      React.createElement('line',{x1:97,y1:56,x2:84,y2:57,stroke:"#4A5A6A",strokeWidth:2,strokeLinecap:"round"}),
+      React.createElement('ellipse',{cx:80,cy:70,rx:3,ry:2,fill:"#C09090"}),
+      React.createElement('line',{x1:76,y1:73,x2:84,y2:73,stroke:"#5A6A7A",strokeWidth:1.5,strokeLinecap:"round"}),
+      React.createElement('line',{x1:83,y1:70,x2:107,y2:67,stroke:"#5A6A7A",strokeWidth:1,opacity:.4}),
+      React.createElement('line',{x1:77,y1:70,x2:53,y2:67,stroke:"#5A6A7A",strokeWidth:1,opacity:.4}),
+      React.createElement('path',{d:"M124,116 Q143,103 138,82",fill:"none",stroke:c,strokeWidth:16,strokeLinecap:"round",opacity:.8}),
+      React.createElement('ellipse',{cx:60,cy:143,rx:18,ry:10,fill:c,opacity:.8}),
+      React.createElement('ellipse',{cx:100,cy:143,rx:18,ry:10,fill:c,opacity:.8}),
+      React.createElement('text',{x:22,y:50,fontSize:16},"😐")
+    ),
+  };
+  return svgs[name]||React.createElement('span',{style:{fontSize:60}},"🐱");
+}
+
+function addScores(base,added){
+  const next={...base};
+  Object.entries(added).forEach(([k,v])=>{next[k]=(next[k]||0)+v;});
+  return next;
+}
+
+function calcCat(scores){
+  return catResults.map(cat=>{
+    const s=Object.entries(cat.weights).reduce((sum,[t,w])=>sum+(scores[t]||0)*w,0);
+    return{...cat,score:s};
+  }).sort((a,b)=>b.score-a.score);
+}
+
+function App(){
+  const [phase,setPhase]=useState("start");
+  const [cur,setCur]=useState(0);
+  const [scores,setScores]=useState(()=>tags.reduce((a,t)=>({...a,[t]:0}),{}));
+  const [sel,setSel]=useState(null);
+  const [busy,setBusy]=useState(false);
+  const [copied,setCopied]=useState(false);
+
+  const ranked=useMemo(()=>calcCat(scores),[scores]);
+  const primary=ranked[0],secondary=ranked[1];
+  const topTags=useMemo(()=>Object.entries(scores).sort((a,b)=>b[1]-a[1]).slice(0,4),[scores]);
+
+  function restart(){setPhase("start");setCur(0);setScores(tags.reduce((a,t)=>({...a,[t]:0}),{}));setSel(null);}
+
+  function pick(opt,idx){
+    if(busy)return;
+    setSel(idx);setBusy(true);
+    setTimeout(()=>{
+      setScores(prev=>addScores(prev,opt.scores));
+      const next=cur+1;
+      if(next>=quizData.length)setPhase("result");
+      else{setCur(next);setSel(null);}
+      setBusy(false);
+    },360);
+  }
+
+  const progress=Math.round(cur/quizData.length*100);
+
+  if(phase==="start") return React.createElement('div',{className:"card"},
+    React.createElement('div',{className:"start-header"},
+      React.createElement('div',{className:"start-badge"},"精神状态检测中 · 10题"),
+      React.createElement('h1',{className:"start-title"},"发疯的猫测试"),
+      React.createElement('p',{className:"start-sub"},"测测你到底是哪种赛博猫咪"),
+      React.createElement('div',{className:"cat-row"},
+        catResults.slice(0,5).map(cat=>React.createElement('div',{key:cat.name,style:{opacity:.85}},
+          React.createElement(CatSVG,{name:cat.name,color:cat.color,size:52})
+        ))
+      )
+    ),
+    React.createElement('div',{className:"start-body"},
+      React.createElement('p',{className:"start-desc"},"一个不太科学、但非常懂精神状态的互联网猫系人格测试。回答 10 个离谱问题，看看你的脑回路到底像哪只猫。"),
+      React.createElement('button',{className:"btn-primary",onClick:()=>setPhase("quiz")},"开始发疯 →"),
+      React.createElement('p',{className:"warning"},"⚠️ 测试结果可能过于真实")
+    )
+  );
+
+  if(phase==="result"){
+    const shareText=`我测出来是${primary.name}：${primary.subtitle}。Who is Cat 真的有点懂我。`;
+    return React.createElement('div',{className:"card"},
+      React.createElement('div',{className:"result-hero",style:{background:primary.color}},
+        React.createElement('div',{className:"result-cat-wrap"},React.createElement(CatSVG,{name:primary.name,color:primary.color,size:140})),
+        React.createElement('p',{className:"result-label"},"你的猫系人格是"),
+        React.createElement('h2',{className:"result-name"},primary.name),
+        React.createElement('span',{className:"result-subtitle"},primary.subtitle)
+      ),
+      React.createElement('div',{className:"result-body"},
+        React.createElement('p',{className:"result-desc"},primary.description),
+        React.createElement('div',{className:"result-grid"},
+          React.createElement('div',{className:"result-box result-box-green"},
+            React.createElement('p',{className:"result-box-title"},"你的优点"),
+            React.createElement('ul',null,...primary.strengths.map(s=>React.createElement('li',{key:s},s)))
+          ),
+          React.createElement('div',{className:"result-box result-box-pink"},
+            React.createElement('p',{className:"result-box-title"},"隐藏雷点"),
+            React.createElement('p',{style:{fontSize:12,color:"#5A5A6A",lineHeight:1.65}},primary.weakness)
+          )
+        ),
+        React.createElement('div',{className:"match-box"},
+          React.createElement('p',{className:"match-box-title"},"适合你的猫系搭子"),
+          React.createElement('p',null,primary.match)
+        ),
+        React.createElement('div',{className:"tags-row"},...topTags.map(([t,s])=>React.createElement('span',{key:t,className:"tag-chip"},t+" +"+s))),
+        React.createElement('p',{className:"secondary-hint"},"隐藏副人格："+secondary.name+" · "+secondary.subtitle),
+        React.createElement('div',{className:"result-actions"},
+          React.createElement('button',{className:"btn-primary",onClick:()=>{navigator.clipboard&&navigator.clipboard.writeText(shareText);setCopied(true);setTimeout(()=>setCopied(false),2000);}},copied?"已复制 ✓":"复制分享文案"),
+          React.createElement('button',{className:"btn-secondary",onClick:restart},"再测一次")
+        )
+      )
+    );
+  }
+
+  const q=quizData[cur];
+  return React.createElement('div',{className:"card"},
+    React.createElement('div',{className:"quiz-top"},
+      React.createElement('div',{className:"quiz-progress-row"},
+        React.createElement('span',{className:"quiz-progress-label"},"第 "+(cur+1)+" / "+quizData.length+" 题"),
+        React.createElement('span',{className:"quiz-progress-label"},progress+"%")
+      ),
+      React.createElement('div',{className:"progress-bar"},
+        React.createElement('div',{className:"progress-fill",style:{width:progress+"%"}})
+      )
+    ),
+    React.createElement('p',{className:"quiz-q"},q.question),
+    React.createElement('div',{className:"quiz-options"},...q.options.map((opt,i)=>
+      React.createElement('button',{
+        key:opt.text,
+        className:"option-btn"+(sel===i?" selected":""),
+        onClick:()=>pick(opt,i),
+        disabled:busy
+      },React.createElement('span',{className:"option-letter"},String.fromCharCode(65+i)),opt.text)
+    ))
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
+</script>
+</body>
+</html>
